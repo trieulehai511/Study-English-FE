@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getAllTeachers } from '../api/teacherApi';
+import { Link } from 'react-router-dom';
 
 interface Teacher {
     id: number;
@@ -20,7 +21,7 @@ function TeachersPage() {
         const fetchTeachers = async () => {
             try {
                 const response = await getAllTeachers();
-                setTeachers(response.data); 
+                setTeachers(response.data);
             } catch (err) {
                 setError('Không thể tải danh sách giáo viên.');
                 console.error(err);
@@ -30,7 +31,7 @@ function TeachersPage() {
         };
 
         fetchTeachers();
-    }, []); 
+    }, []);
 
     if (loading) return <p>Đang tải danh sách giáo viên...</p>;
     if (error) return <p style={{ color: 'red' }}>{error}</p>;
@@ -44,10 +45,9 @@ function TeachersPage() {
                 <ul>
                     {teachers.map((teacher) => (
                         <li key={teacher.id}>
-                            <strong>{teacher.name}</strong> - {teacher.email}
-                            {teacher.teacherProfile?.specialties && (
-                                <p>Chuyên môn: {teacher.teacherProfile.specialties.join(', ')}</p>
-                            )}
+                            <Link to={`/teachers/${teacher.id}`}>
+                                <strong>{teacher.name}</strong> - {teacher.email}
+                            </Link>
                         </li>
                     ))}
                 </ul>

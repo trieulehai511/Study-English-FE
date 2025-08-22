@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
+import { useNavigate } from 'react-router-dom';
 import { loginUser } from '../api/authApi';
+import { useAuth } from '../context/AuthContext'; // 1. Import useAuth
 
 function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);
-    const navigate = useNavigate(); // 2. Khởi tạo hook navigate
+    const navigate = useNavigate();
+    const { login } = useAuth(); // 2. Lấy hàm login từ context
 
     const handleLogin = async (event: React.FormEvent) => {
         event.preventDefault();
@@ -16,9 +18,9 @@ function LoginPage() {
             const response = await loginUser({ email, password });
             const token = response.data.access_token;
 
-            localStorage.setItem('authToken', token);
+            // 3. Dùng hàm login thay vì localStorage.setItem
+            login(token);
 
-            // 3. Dùng navigate để chuyển trang
             navigate('/teachers');
 
         } catch (err: any) {

@@ -6,8 +6,8 @@ function Navbar() {
     const navigate = useNavigate();
 
     const handleLogout = () => {
-        logout(); // Xóa token khỏi state và localStorage
-        navigate('/login'); // Chuyển hướng về trang đăng nhập
+        logout(); 
+        navigate('/login'); 
     };
 
     return (
@@ -15,10 +15,12 @@ function Navbar() {
             <Link to="/teachers" style={{ marginRight: '1rem' }}>Giáo viên</Link>
 
             {token ? (
-                // Nếu đã đăng nhập
-                <button onClick={handleLogout}>Đăng xuất</button>
+                <>
+                    {/* Thêm link mới ở đây */}
+                    <Link to="/my-bookings" style={{ marginRight: '1rem' }}>Lịch hẹn của tôi</Link>
+                    <button onClick={handleLogout}>Đăng xuất</button>
+                </>
             ) : (
-                // Nếu chưa đăng nhập
                 <>
                     <Link to="/login" style={{ marginRight: '1rem' }}>Đăng nhập</Link>
                     <Link to="/register">Đăng ký</Link>
