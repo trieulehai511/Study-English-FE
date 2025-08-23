@@ -7,6 +7,7 @@ import MainLayout from './components/layout/MainLayout';
 import './App.css';
 import TeacherDetailPage from './pages/TeacherDetailPage';
 import MyBookingsPage from './pages/MyBookingsPage';
+import HomePage from './pages/HomePage';
 
 function App() {
   return (
@@ -24,7 +25,7 @@ function App() {
               <Route path="/my-bookings" element={<MyBookingsPage />} />
             </Route>
 
-            <Route path="/" element={<LoginPage />} />
+            <Route path="/" element={<HomePage  />} />
           </Route>
         </Routes>
       </div>

@@ -28,7 +28,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     );
 };
 
-// Custom hook để dễ dàng sử dụng AuthContext
 export const useAuth = () => {
     const context = useContext(AuthContext);
     if (context === undefined) {
